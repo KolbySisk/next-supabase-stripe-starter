@@ -1,3 +1,5 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
 # dependencies
 /node_modules
 /.pnp
@@ -6,31 +8,25 @@
 
 # testing
 /coverage
-/test-results/
-/playwright-report/
-/blob-report/
-/playwright/.cache/
 
 # next.js
 /.next/
 /out/
+
+# production
 /build
 
 # misc
 .DS_Store
 *.pem
-*.key
-*.p12
 
 # debug
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# env files — 秘密情報は絶対にコミットしない (.env.example のみ許可)
-.env
-.env.*
-!.env.example
+# local env files
+.env*.local
 
 # vercel
 .vercel
@@ -41,7 +37,3 @@ next-env.d.ts
 
 # supabase
 /supabase/.temp/
-/supabase/.branches/
-
-# local database used by scripts/test-db.sh
-/.tmp/

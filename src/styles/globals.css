@@ -1,103 +1,107 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-/*
- * ===== BRAND DESIGN TOKENS =====
- * ブランドカラーはここで一元管理する。値は "R G B"（Tailwind の alpha 指定に対応）。
- * 変更時は docs/DESIGN_SYSTEM.md のコントラスト表も更新すること。
- */
 @layer base {
   :root {
-    --color-forest: 38 61 50; /* Forest Green #263D32 */
-    --color-deep: 23 43 34; /* Deep Green #172B22 */
-    --color-ivory: 247 245 239; /* Ivory #F7F5EF */
-    --color-gold: 182 161 123; /* Champagne Gold #B6A17B — 装飾・濃色背景上のみ */
-    --color-gold-ink: 112 93 58; /* Gold Ink #705D3A — 明色背景上の文字用（AA 対応） */
-    --color-beige: 221 214 199; /* Natural Beige #DDD6C7 */
-    --color-charcoal: 37 37 37; /* Charcoal #252525 */
-    --color-stone: 92 92 86; /* 補助テキスト #5C5C56 */
-    --color-alert: 155 44 44; /* エラー表示 #9B2C2C */
-    color-scheme: light;
+    --background: 240 6% 10%;
+    --foreground: 60 0% 90%;
+
+    --muted: 240 6% 10%;
+    --muted-foreground: 240 5% 84%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 47.4% 11.2%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 47.4% 11.2%;
+
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 100% 50%;
+    --destructive-foreground: 210 40% 98%;
+
+    --ring: 215 20.2% 65.1%;
+
+    --radius: 0.5rem;
   }
 
-  html {
-    -webkit-text-size-adjust: 100%;
-    scroll-behavior: smooth;
-  }
+  .dark {
+    --background: 224 71% 4%;
+    --foreground: 213 31% 91%;
 
-  body {
-    @apply bg-ivory font-sans text-charcoal antialiased;
-    font-feature-settings: 'palt' 1;
-    line-height: 1.9;
-    letter-spacing: 0.02em;
-  }
+    --muted: 223 47% 11%;
+    --muted-foreground: 215.4 16.3% 56.9%;
 
+    --accent: 216 34% 17%;
+    --accent-foreground: 210 40% 98%;
+
+    --popover: 224 71% 4%;
+    --popover-foreground: 215 20.2% 65.1%;
+
+    --border: 216 34% 17%;
+    --input: 216 34% 17%;
+
+    --card: 224 71% 4%;
+    --card-foreground: 213 31% 91%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 1.2%;
+
+    --secondary: 222.2 47.4% 11.2%;
+    --secondary-foreground: 210 40% 98%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    --ring: 216 34% 17%;
+
+    --radius: 0.5rem;
+  }
   ::selection {
-    @apply bg-forest text-ivory;
+    @apply text-black;
+    @apply bg-cyan-400;
   }
-
-  :focus-visible {
-    outline: 2px solid rgb(var(--color-gold-ink));
-    outline-offset: 3px;
+  *:focus-visible {
+    @apply outline;
+    @apply outline-2;
+    @apply outline-offset-2;
+    @apply outline-pink-500;
   }
-
-  .on-dark :focus-visible,
-  .on-dark:focus-visible {
-    outline-color: rgb(var(--color-gold));
+  * {
+    @apply border-border;
+    @apply min-w-0;
   }
-
-  /* 動きの軽減設定を尊重する（WCAG 2.3.3） */
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
   }
-}
-
-@layer components {
-  .eyebrow {
-    @apply font-serif text-xs uppercase tracking-luxe text-gold-ink;
+  html {
+    @apply h-full;
   }
-  .on-dark .eyebrow {
-    @apply text-gold;
+  body {
+    @apply h-full;
   }
-  .display {
-    @apply font-serif font-normal leading-[1.5] tracking-[0.06em];
-  }
-  .hairline {
-    @apply h-px w-12 bg-gold;
-  }
-  .link-underline {
-    @apply underline decoration-gold decoration-1 underline-offset-[6px] transition-colors hover:text-forest;
-  }
-  .skip-link {
-    @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-deep focus:px-4 focus:py-2 focus:text-ivory;
-  }
-}
-
-/* スクロール連動の控えめなフェードイン（JS 無効時・動き軽減時は常に表示） */
-.reveal-ready [data-reveal] {
-  opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity 1s cubic-bezier(0.2, 0.6, 0.2, 1),
-    transform 1s cubic-bezier(0.2, 0.6, 0.2, 1);
-}
-.reveal-ready [data-reveal].is-visible {
-  opacity: 1;
-  transform: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .reveal-ready [data-reveal] {
-    opacity: 1;
-    transform: none;
+  h1 {
+    @apply font-alt;
+    @apply font-bold;
+    @apply text-4xl;
+    @apply text-white;
+    @apply lg:text-6xl;
+    @apply bg-clip-text;
+    @apply drop-shadow-[0_0_15px_rgba(0,0,0,1)];
+    @apply lg:text-transparent;
+    @apply lg:bg-gradient-to-br;
+    @apply from-white;
+    @apply to-neutral-400;
   }
 }
